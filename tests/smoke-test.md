@@ -25,6 +25,7 @@ Copy this table into the log for each run.
 | Switch gang 2 | | | | | | | | |
 | Switch gang 3 | | | | | | | | |
 | Donut Lamp | | | | | | "Turn on the donut lamp" | | |
+| LED Sign (name TBC) | | | | | | "Turn on the LED sign" | | |
 | Floor Lamp | | | | | | "Turn on the floor lamp" | | |
 | TV Light | | | | | | "Turn on the TV light" | | |
 | Aircon | | | | | | "Set the aircon to 25 degrees" | | |

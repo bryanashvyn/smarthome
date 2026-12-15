@@ -14,7 +14,7 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - [ ] 1 Base: UTM, HAOS VM, autostart, FileVault, DHCP reservations **(you)**, onboarding **(you)**, automatic backups to the Mac **(you)**, doctor.sh passes
 - [ ] 2 Remote access: Tailscale on Mac and HA, HTTPS via Serve, iPhone test on mobile data **(you)**
 - [ ] 3 Claude Code MCP: "Claude Code" HA user **(you)**, OAuth login **(you)**, skill installed
-- [ ] 4 Devices: a) Tuya switch and plug, b) aircon, c) Govee, d) Samsung TV; smoke test each
+- [ ] 4 Devices: a) Tuya switch and two plugs (Donut Lamp, LED Sign), b) aircon, c) Govee, d) Samsung TV; smoke test each
 - [ ] 5 Apple Home: entity IDs frozen, Bridge A and B pairing **(you)**, full smoke test with Siri **(you)**
 - [ ] 6 Automations: scene contents **(you)**, scripts and scenes, offline alert, Tuya trial reminder, repo YAML matches HA
 - [ ] 7 Claude agent: Anthropic key and spend limit **(you)**, integration, "Claude" assistant, iPhone Assist set up **(you)**, agent smoke test **(you)**
@@ -37,6 +37,8 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - 15/12/2026: HAOS: generic-aarch64 latest stable (18.4 on 15/12/2026), checked against SHA256SUMS. UTM: Emulate (QEMU), 4 GB RAM, 2 cores, VirtIO, disk resized to 64G, Bridged (Advanced). Autostart via UTM Shortcut in Login Items.
 - 15/12/2026: Aircon: EnzoD86/tuya-smart-ir-ac is the main route (official Tuya expected to give no IR aircon control). localtuya_rcULTRA dropped: it only creates a raw remote entity, no climate. Risk: Tuya IoT Core trial must be renewed; log expiry.
 - 15/12/2026: Govee fallbacks: govee2mqtt first (needs Mosquitto add-on), hacs-govee second. TV fallback: ha-samsungtv-smart.
+- 15/12/2026: Govee models: Floor Lamp Basic H6076 (on govee_light_local's list, full local control) and DreamView T1 H6199 (not on the list; likely needs govee2mqtt with a Govee API key). Model codes from Govee's own pages, to confirm in the Govee app.
+- 15/12/2026: LED sign above the bed goes on a second Tuya plug, on/off only; its own dimmer stays at a fixed level.
 - 15/12/2026: Soundbar controlled only through the TV over HDMI ARC. No separate integration.
 - 15/12/2026: Fixed IPs via router DHCP reservations. Bryan doesn't know how yet; Claude to guide at phase 1, Bryan makes the change.
 - 15/12/2026: HA backup at the end of every phase.
@@ -55,8 +57,9 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 | Light switch, 3 gangs | Movee (Tuya-based, unverified) | tuya | | | Moving to Smart Life |
 | IR blaster + aircon | Tuya IR hub, Toshiba aircon | tuya-smart-ir-ac (official tuya checked first) | | | Moving to Smart Life |
 | Donut Lamp | Tuya Wi-Fi plug + IKEA Varmblixt | tuya + switch_as_x | | | Arriving |
-| Floor Lamp | Govee (model TBC) | govee_light_local (fallback: govee2mqtt, then hacs-govee) | | | |
-| TV Light | Govee TV LED strip (model TBC) | govee_light_local (fallback: govee2mqtt, then hacs-govee) | | | |
+| LED Sign (name TBC) | Tuya Wi-Fi plug (to buy) + older non-smart LED sign with its own dimmer | tuya + switch_as_x (on/off only) | | | Plug to buy |
+| Floor Lamp | Govee Floor Lamp Basic H6076, hardware 3.01.01 | govee_light_local (supported, full control) | | | |
+| TV Light | Govee DreamView T1 H6199, hardware 3.02.01 | govee2mqtt via Govee cloud API, likely (not on govee_light_local list; LAN Control probably absent) | | | |
 | TV | Samsung Crystal UHD UE100F 55" (2025) | samsungtv (fallback: ha-samsungtv-smart) | | | |
 | Soundbar | Creative Stage Pro (HDMI ARC) | via TV | n/a | n/a | Arriving |
 | Home hub | HomePod mini 2 | Apple Home | n/a | | |
@@ -74,7 +77,8 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 ## Open items
 
 - Names for the three switch gangs (phase 4).
-- Govee models, to confirm LAN control support (phase 4).
+- Name for the LED sign before pairing (phase 5). Working name "LED Sign".
+- DreamView T1: check the Govee app for a LAN Control switch (phase 4c).
 - Router model and DHCP reservation steps (phase 1).
 - Scene contents (phase 6).
 - Tuya IoT Core trial expiry date, if EnzoD86 is used (phase 4b). Phase 6 adds a reminder 14 days before.

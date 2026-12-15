@@ -73,7 +73,7 @@ Requests HA handles locally cost nothing. Phase 7 logs the real figure from the 
 - That the official Tuya integration gives no aircon control for your specific hub. Phase 4b checks this first.
 - Which Tuya data centre a Singapore Smart Life account maps to. Use Tuya's mapping guide during setup.
 - The exact Samsung menu name for network power-on on the 2025 UE100F.
-- Your Govee model numbers against the supported list.
+- That the DreamView T1 (H6199) has no LAN Control switch. It is missing from govee_light_local's list (checked 15/12/2026), and the visible part of Govee's LAN API list didn't show it, but that list was cut off when read. The Floor Lamp Basic (H6076, also sold as H6076A) is on both lists.
 
 ## What we borrowed from other repos (15/12/2026)
 

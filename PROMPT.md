@@ -22,7 +22,8 @@ Devices (all in one room: Bedroom):
 - Movee 3-gang light switch, moved by me from iAppliances to Smart Life.
 - Tuya IR blaster controlling a Toshiba aircon (IR only, not smart).
 - Tuya Wi-Fi plug powering an IKEA Varmblixt lamp, named "Donut Lamp" (arriving).
-- Govee floor lamp and Govee TV LED strip (no Matter).
+- Second Tuya Wi-Fi plug (to buy) powering an older, non-smart LED sign above the bed. Its own dimmer stays at a fixed level; HA only switches it on and off. Name: "LED Sign" (to confirm).
+- Govee Floor Lamp Basic, H6076 (hardware 3.01.01), and Govee DreamView T1 TV backlight, H6199 (hardware 3.02.01). No Matter.
 - Samsung Crystal UHD UE100F 55" (2025).
 - Creative Stage Pro soundbar on HDMI ARC (arriving). Controlled only through the TV. No separate integration.
 - HomePod mini 2: Apple Home hub. My iPhone and HomePod have Siri AI on.
@@ -88,20 +89,23 @@ After each device: expose only its entities to voice assistants (Settings > Voic
 a. Tuya (official integration). I get my User Code from Smart Life (Me > gear > Account and Security), then scan the QR code.
    - Movee 3-gang switch: it appears as child devices "Channel 1/2/3". Toggle each so I can tell which gang is which, then ask me what to name each one.
    - Plug: convert to a light with "Change device type" (switch_as_x) and name it "Donut Lamp", so Siri treats it as a light.
+   - LED sign plug: same, convert to a light and give it the name in the log. Set the sign's dimmer to the level I like, then cut and restore power with the plug once to check the sign comes back on at that level. If it doesn't, tell me.
 b. Aircon as a climate entity: on/off, target temp 16-30 °C, modes cool/dry/fan/auto, fan speeds.
    - First check what the official Tuya integration created for the IR hub (download its diagnostics and read status/function). It is expected to give no usable aircon control.
    - Check whether the IR hub also has a temperature or humidity sensor (many Tuya IR hubs do). If it does, expose it too: it lets automations and the Claude agent know the real room temperature.
    - The aircon only knows what HA last sent it. If I use the Toshiba remote, HA goes out of sync. Remind me to put the remote away and use Siri, the Home app or the agent instead.
    - If not, ask me before installing HACS and EnzoD86/tuya-smart-ir-ac. Walk me through its Tuya IoT cloud project (IoT Core + IR Control Hub Open Services, data centre matching my Smart Life account) and the Device IDs it needs. I enter the Access ID and Secret in HA's own setup form, never in chat. Log the IoT Core trial expiry date.
-c. Govee floor lamp and TV LED strip via govee_light_local (I'll enable LAN Control for each in the Govee app first). Check both model numbers against the integration's supported list: an unlisted model only gets on/off. Fallback only after I approve: govee2mqtt first, hacs-govee second.
+c. Govee. I enable LAN Control for each in the Govee app first (Device settings).
+   - Floor Lamp (H6076): on govee_light_local's supported list and Govee's LAN API list, so full control (brightness, colour) locally.
+   - TV Light (DreamView T1, H6199): not on govee_light_local's supported list, and probably has no LAN Control switch at all. Check the Govee app first. If there's no LAN switch, ask me before installing govee2mqtt (with Mosquitto) and use its cloud Platform API: I request a Govee API key in the Govee app and type it into the add-on's own config, never into chat. hacs-govee is the second fallback.
 d. Samsung TV via samsungtv (I'll accept the prompt on the TV): power, volume, source. Check which TV setting allows power-on over the network and walk me through it. Turn on Anynet+ (HDMI-CEC) so the soundbar follows the TV. Fallback only after I approve: ha-samsungtv-smart.
 - Done when: each device passes its rows of tests/smoke-test.md (HA and MCP steps; Home app and Siri come in phase 5), and its entity ID is logged.
 
 5. Apple Home: devices
 - Before pairing, confirm every entity ID and name is final and logged. Renaming after pairing can break Home app scenes and HA scripts.
-- HomeKit Bridge A (bridge mode): the light switch gangs, Donut Lamp, Floor Lamp, TV Light, Aircon.
+- HomeKit Bridge A (bridge mode): the light switch gangs, Donut Lamp, LED Sign, Floor Lamp, TV Light, Aircon.
 - HomeKit Bridge B (accessory mode, TV only, as HomeKit requires for TVs): TV.
-- Names: switch gangs as I named them in phase 4, "Donut Lamp" (IKEA), "Floor Lamp" (Govee), "TV Light" (Govee strip), "Aircon", "TV".
+- Names: switch gangs as I named them in phase 4, "Donut Lamp" (IKEA), the LED sign under its logged name, "Floor Lamp" (Govee), "TV Light" (Govee strip), "Aircon", "TV".
 - Walk me through pairing both bridges in the Home app, assigning room Bedroom (the bridge does not send rooms), and confirming the HomePod mini is the Home hub.
 - Test Siri on the HomePod for name clashes, especially "Donut Lamp" vs "Floor Lamp". Report any clash and suggest a rename.
 - Done when: the full tests/smoke-test.md passes for every device, including the Home app and Siri columns.
