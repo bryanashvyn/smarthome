@@ -1,5 +1,6 @@
 # Copy to scripts/doctor.conf and fill in. doctor.conf is not committed.
 VM_NAME="Home Assistant"
-HA_LAN_URL="http://homeassistant.local:8123"
+# HAOS installed on HA 2026.8 or later serves on port 80. Older installs use :8123.
+HA_LAN_URL="http://homeassistant.local"
 # After phase 2, the HTTPS address from Tailscale Serve, e.g. https://homeassistant.<tailnet>.ts.net
 HA_TS_URL=""

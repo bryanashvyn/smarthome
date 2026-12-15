@@ -15,7 +15,7 @@ if [ -f "$conf" ]; then
 fi
 
 VM_NAME="${VM_NAME:-Home Assistant}"
-HA_LAN_URL="${HA_LAN_URL:-http://homeassistant.local:8123}"
+HA_LAN_URL="${HA_LAN_URL:-http://homeassistant.local}"
 HA_TS_URL="${HA_TS_URL:-}"
 UTMCTL="${UTMCTL:-/Applications/UTM.app/Contents/MacOS/utmctl}"
 TAILSCALE="${TAILSCALE:-}"

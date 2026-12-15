@@ -30,6 +30,27 @@ Checked from a cloud session, without access to the Mac or the devices. Repo num
 12. **Soundbar.** Creative documents a TV ARC setup for the Stage Pro (support.creative.com KB 201219). Samsung's name for HDMI-CEC is Anynet+.
 13. **HA now has native infrared support** (2026.4: the `infrared` entity platform, with ESPHome IR proxies). A local aircon setup could one day use an ESPHome IR blaster instead of the Tuya cloud. Not useful today: it needs new hardware, and I found no Toshiba integration for it yet.
 
+### Added later on 15/12/2026 (Claude agent and a review of the plan)
+
+14. **A "local access only" HA user can't log in over Tailscale.** HA counts only private, loopback and link-local addresses as local. Tailscale's 100.64.0.0/10 addresses count as remote, and adding them to trusted networks doesn't help (HA issue #184221, open; community thread "Define local network range for 'local access only' users"). Phase 3 now leaves that option off for the "Claude Code" user. The Device control URL already limits it to exposed entities.
+15. **Reverse-proxy settings moved to the UI.** Since HA 2026.8 the http settings are under Settings > System > Network > HTTP server, not configuration.yaml. Saving restarts HA and must be confirmed within 5 minutes. Source: https://www.home-assistant.io/integrations/http/
+16. **New HAOS installs serve on port 80.** Same page: from 2026.8 the default port on HAOS is 80 (8123 on Container). scripts/doctor.sh now defaults to http://homeassistant.local.
+17. **Automatic backups can go to a network share.** Settings > System > Backups > Set up backups gives a daily schedule with retention, encrypted by default. The encryption key is in a downloadable emergency kit, which is needed to restore. Network storage (e.g. a shared folder on the Mac) can be a backup location, so a copy survives if the VM disk dies. Source: https://www.home-assistant.io/common-tasks/general/backups/
+18. **Claude as HA's own agent.** The official Anthropic integration adds a Claude conversation agent. With the **Device control** tool set it only sees exposed entities; the **Home Assistant** set needs admin and isn't used. Options include model, thinking level, caching, and web search (extra cost), plus an Instructions field. It needs a paid API key. With **Prefer handling commands locally** on (the default) in the assistant, HA's built-in sentence matching handles known commands first and only passes the rest to Claude. Sources: https://www.home-assistant.io/integrations/anthropic/ and https://www.home-assistant.io/voice_control/
+19. **The iPhone can do the speech.** The Companion app's Assist settings have On-device STT and On-device TTS: Apple transcribes on the phone and only text goes to HA. So no speech add-ons are needed on the 2-core VM. Source: https://companion.home-assistant.io/docs/carplay/assist/ (the settings are shared by the app and CarPlay).
+20. **The HomePod can't be the agent's microphone.** HA's Apple page covers iPhone, iPad and Mac only (Action button, Control Centre, Lock Screen, back tap). Siri on the HomePod only reaches HA through HomeKit or a custom Shortcut, which this plan excludes. Source: https://www.home-assistant.io/voice_control/apple/
+21. **echo-dot-assist can't be adapted to the HomePod.** It only runs on Echo Dot 2, Echo Dot 3 and Echo 2, unlocked through exploits for their MediaTek chips (often with USB or soldering), then replaces Alexa. The HomePod runs Apple's locked, signed software with no public way in.
+
+### Claude agent running cost (estimate)
+
+Prices from https://platform.claude.com/docs/en/about-claude/pricing on 15/12/2026: Claude Haiku 5.5 costs USD 0.10 per million input tokens and USD 0.50 per million output tokens; Claude Sonnet 5.5 costs USD 2 and USD 10.
+
+Assumption, not measured: each request Claude handles sends about 16,000 input tokens (exposed entities, tools and instructions, over about two API calls) and returns about 300.
+- Haiku 5.5: about USD 0.002 per request. At 20 requests a day, about USD 1.20 a month.
+- Sonnet 5.5: about USD 0.035 per request, about USD 21 a month at the same use.
+
+Requests HA handles locally cost nothing. Phase 7 logs the real figure from the Anthropic Console, and the USD 5 monthly spend limit caps the worst case.
+
 ## GitHub repos
 
 | Repo | Stars | Last push | Use here | Verdict |
@@ -65,11 +86,11 @@ None of these repos is installed or forked. Home Assistant is customised through
 | homeassistant-ai/skills (1054 stars, pushed 14/12/2026) | The home-assistant-best-practices skill: native triggers over Jinja templates, entity_id not device_id, a deliberate automation mode, safe renaming, "a git copy is not a backup". Installed as a Claude Code plugin, nothing goes into HA. | PROMPT.md approved list and phases 3 and 6; CLAUDE.md |
 | Koenkk/zigbee2mqtt | Device availability: mark a device offline after a timeout and tell someone. Also config-as-code. No Zigbee hardware needed. | PROMPT.md phase 6 offline alert (any bedroom device unavailable 10 minutes, Companion app notification). Also catches a lapsed Tuya IoT trial. |
 | esphome/esphome | Config-as-code with secrets kept out of the repo. The IR Remote Climate component lists Toshiba, so an ESP32 IR blaster with HA's native infrared platform (2026.4) is the local Plan B for the aircon. Not now: needs new hardware and flashing. | CLAUDE.md "Config as code"; this file |
-| Gamer92000/echo-dot-assist | Its PLAN.md style: `[x]`/`[~]`/`[ ]` markers, a marker for steps that need the hardware in hand, dated measurements, and an undo note for every install step. | CLAUDE.md "Log format"; the project log; tests/smoke-test.md |
-| open-jarvis/openjarvis | `jarvis doctor`, a single command that checks the whole setup. Latency treated as something you measure, not guess. | scripts/doctor.sh; Siri timings in tests/smoke-test.md |
+| Gamer92000/echo-dot-assist | Can't run on a HomePod (finding 21). Its PLAN.md style: `[x]`/`[~]`/`[ ]` markers, a marker for steps that need the hardware in hand, dated measurements, and an undo note for every install step. | CLAUDE.md "Log format"; the project log; tests/smoke-test.md |
+| open-jarvis/openjarvis | `jarvis doctor`, a single command that checks the whole setup. Latency and cost treated as things you measure. Local first, cloud only when needed. Skills as the agent's tools. Learning from your own traces. | scripts/doctor.sh; timings in tests/smoke-test.md; phase 7: "Prefer handling commands locally", HA scripts as the agent's tools, Haiku plus a spend limit, monthly review of the debug history; ha/agent/instructions.md |
 | homebridge/homebridge | Nothing. It does the same job as HA's HomeKit Bridge; running both would show every device twice. | n/a |
 | blakeblackshear/frigate | Nothing. Camera recorder; no cameras here. | n/a |
-| "Jarvis" assistants (e.g. mattmaas/Jarvis-Assistant-for-HASS) | Nothing. Alternative voice assistants; voice goes through HomeKit Bridge only. | n/a |
+| "Jarvis" assistants (e.g. mattmaas/Jarvis-Assistant-for-HASS) | The persona habit only: short spoken replies and one clear action. Their code isn't used; HA's own Anthropic integration does the job. | ha/agent/instructions.md |
 
 Not checked in full: the Homebridge, Zigbee2MQTT core and Frigate code. The availability and config-as-code ideas come from Zigbee2MQTT's and ESPHome's docs, not their source.
 

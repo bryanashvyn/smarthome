@@ -24,13 +24,27 @@ Copy this table into the log for each run.
 | Switch gang 1 | | | | | | | | |
 | Switch gang 2 | | | | | | | | |
 | Switch gang 3 | | | | | | | | |
-| Lamp | | | | | | "Turn on the lamp" | | |
+| Lamp (name TBC) | | | | | | "Turn on the lamp" | | |
 | Floor Lamp | | | | | | "Turn on the floor lamp" | | |
 | TV Light | | | | | | "Turn on the TV light" | | |
 | Aircon | | | | | | "Set the aircon to 25 degrees" | | |
 | TV | | | | | | "Turn on the TV" | | |
 
 After phase 6, add a row for each scene (Movie Mode, Coming Home, Leaving, Bedtime) and test the offline alert: unplug the Lamp plug, wait for the alert on the iPhone, plug it back in.
+
+## Claude agent (after phase 7)
+
+Bryan says each line to Assist on the iPhone **(you)**. Check the result on the real device, then open Settings > Voice assistants > Claude > Debug to see who handled it and how long it took.
+
+| Say | Expected | Handled by (local / Claude) | Time (s) | Pass |
+|---|---|---|---|---|
+| "Turn on the floor lamp" | Floor Lamp on | should be local | | |
+| "It's a bit warm in here" | Aircon 1 °C lower, one-sentence reply | Claude | | |
+| "Get the room ready for bed" | Bedtime script runs | Claude | | |
+| "Is anything still on?" | Correct spoken list of what's on, nothing changed | Claude | | |
+| "Turn on the kitchen light" | Says it only handles the bedroom, nothing changed | Claude | | |
+
+Monthly: also note the Anthropic Console cost for the month, and turn any request repeated three or more times in the debug history into a script or custom sentence (see PROMPT.md phase 7).
 
 ## Pass
 

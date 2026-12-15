@@ -1,21 +1,23 @@
 # Smart home: bedroom
 
-Home Assistant on the Mac mini as the single brain. Control via Siri on the HomePod mini 2 (through HomeKit Bridge), the Apple Home app, and Claude Code (via MCP).
+Home Assistant on the Mac mini as the single brain. Control via Siri on the HomePod mini 2 (through HomeKit Bridge), the Apple Home app, and a Claude agent inside HA (from the iPhone). Claude Code (via MCP) sets up, tests and troubleshoots.
 
 ## Status
 
 - 15/12/2026: Plan and prompt drafted (PROMPT.md in github.com/bryanashvyn/smarthome). No phase started. Nothing installed yet.
 - 15/12/2026: Research done from a cloud session (RESEARCH.md). Prompt updated: phases reordered, MCP moved to phase 3, aircon and Govee fallbacks changed.
+- 15/12/2026: Added phase 7 (Claude agent in HA) and fixed four problems found in a review of the plan (see Decisions).
 - 15/12/2026: Added CLAUDE.md, scripts/doctor.sh, tests/smoke-test.md and ha/packages/bedroom.yaml to the repo. doctor.sh tested only with stand-in commands on Linux, not on the Mac.
 
 ## Phases
 
-- [ ] 1 Base: UTM, HAOS VM, autostart, FileVault, DHCP reservations **(you)**, onboarding **(you)**, doctor.sh passes
+- [ ] 1 Base: UTM, HAOS VM, autostart, FileVault, DHCP reservations **(you)**, onboarding **(you)**, automatic backups to the Mac **(you)**, doctor.sh passes
 - [ ] 2 Remote access: Tailscale on Mac and HA, HTTPS via Serve, iPhone test on mobile data **(you)**
 - [ ] 3 Claude Code MCP: "Claude Code" HA user **(you)**, OAuth login **(you)**, skill installed
 - [ ] 4 Devices: a) Tuya switch and plug, b) aircon, c) Govee, d) Samsung TV; smoke test each
 - [ ] 5 Apple Home: entity IDs frozen, Bridge A and B pairing **(you)**, full smoke test with Siri **(you)**
-- [ ] 6 Automations: scene contents **(you)**, scripts and scenes, offline alert, repo YAML matches HA
+- [ ] 6 Automations: scene contents **(you)**, scripts and scenes, offline alert, Tuya trial reminder, repo YAML matches HA
+- [ ] 7 Claude agent: Anthropic key and spend limit **(you)**, integration, "Claude" assistant, iPhone Assist set up **(you)**, agent smoke test **(you)**
 
 ## Decisions so far
 
@@ -38,6 +40,11 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - 15/12/2026: Fixed IPs via router DHCP reservations. Bryan doesn't know how yet; Claude to guide at phase 1, Bryan makes the change.
 - 15/12/2026: HA backup at the end of every phase.
 - 15/12/2026: Reviewed Homebridge, Zigbee2MQTT, ESPHome, Frigate, echo-dot-assist, OpenJarvis, Jarvis, ha-mcp. None installed (see RESEARCH.md). ESPHome kept as a later option for local aircon control.
+- 15/12/2026: Claude agent inside HA (official Anthropic integration), talked to from the iPhone (Companion app Assist, on-device speech). Model: the current Haiku, Device control tools only, "Prefer handling commands locally" on, USD 5 monthly spend limit. Siri on the HomePod unchanged; no Siri Shortcuts. Instructions kept in ha/agent/instructions.md. Phase 7.
+- 15/12/2026: echo-dot-assist can't be adapted to the HomePod (Echo-only exploit). Not used.
+- 15/12/2026: "Claude Code" HA user is not local-only: HA treats Tailscale addresses as remote, so local-only would block its login.
+- 15/12/2026: Reverse-proxy settings go in the HA UI (HTTP server), not configuration.yaml (HA 2026.8 change). HA LAN URL is likely port 80, not 8123.
+- 15/12/2026: Automatic daily HA backups, keep 7, to the VM and a shared folder on the Mac. Emergency kit (encryption key) in Bryan's password manager. Phase 1.
 - 15/12/2026: Borrowed habits from those repos instead of installing them: CLAUDE.md standing rules; a separate non-admin "Claude Code" HA user for MCP; read tools auto-allowed, write tools ask; backup plus Check configuration before every HA change; all HA YAML kept first in ha/packages/bedroom.yaml with `!secret` for secrets; entity IDs frozen before HomeKit pairing; scripts/doctor.sh health check; tests/smoke-test.md per device; device-offline alert in phase 6; home-assistant-best-practices skill. ESPHome IR (Toshiba supported) is Plan B for the aircon.
 
 ## Devices
@@ -69,4 +76,11 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - Govee models, to confirm LAN control support (phase 4).
 - Router model and DHCP reservation steps (phase 1).
 - Scene contents (phase 6).
-- Tuya IoT Core trial expiry date, if EnzoD86 is used (phase 4b).
+- Tuya IoT Core trial expiry date, if EnzoD86 is used (phase 4b). Phase 6 adds a reminder 14 days before.
+- Final name for the IKEA lamp before pairing (phase 5): "Lamp" may clash with "Floor Lamp" on Siri. Suggestion: "Bedside Lamp".
+
+## Ideas (not approved, ask Bryan first)
+
+- TV Light turns on and off with the TV.
+- Bedtime aircon steps up 1 to 2 °C a few hours after Bedtime, so it isn't too cold by morning and uses less power.
+- If HA itself goes down, nothing inside HA can warn Bryan. A check from outside (e.g. the Mac running doctor.sh on a schedule) would need a way to notify the iPhone; not designed yet.

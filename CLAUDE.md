@@ -1,6 +1,6 @@
 # Bedroom smart home: standing rules for Claude Code
 
-Home Assistant (HAOS in a UTM VM on Bryan's Mac mini) is the single brain for the bedroom. Devices are controlled by Siri on the HomePod mini 2 (through HomeKit Bridge), the Apple Home app, and Claude Code (through HA's MCP server).
+Home Assistant (HAOS in a UTM VM on Bryan's Mac mini) is the single brain for the bedroom. Devices are controlled by Siri on the HomePod mini 2 (through HomeKit Bridge), the Apple Home app, and a Claude agent inside HA (Anthropic integration, talked to from Bryan's iPhone). Claude Code connects through HA's MCP server to set up, test and troubleshoot.
 
 - What to build, phase by phase: PROMPT.md
 - Why each choice was made, with sources: RESEARCH.md
@@ -30,6 +30,7 @@ Bryan is in Singapore: Asia/Singapore time, °C, 24-hour time, DD/MM/YYYY dates,
 ## Config as code (borrowed from ESPHome and Zigbee2MQTT)
 
 - Every script, automation and helper written for HA is kept in ha/packages/bedroom.yaml in this repo first, then pasted into HA. The repo copy is the reference for what HA should contain.
+- The Claude agent's instructions live in ha/agent/instructions.md. Change them there first, then paste them into HA.
 - Secrets never go in the repo. If HA YAML needs one, it uses `!secret name`, and secrets.yaml stays on the HA VM only (it is in .gitignore).
 - Use the home-assistant-best-practices skill when writing HA YAML: native triggers and conditions over Jinja templates, entity_id not device_id, a deliberate automation mode on every automation.
 
@@ -43,4 +44,4 @@ Bryan is in Singapore: Asia/Singapore time, °C, 24-hour time, DD/MM/YYYY dates,
 ## Health checks (borrowed from OpenJarvis's `jarvis doctor`)
 
 - scripts/doctor.sh checks the Mac and the VM in one go. Run it at the end of phases 1 and 2, after any macOS or HA update, and whenever something seems off.
-- tests/smoke-test.md checks every device end to end (HA, Claude Code via MCP, Home app, Siri). Run it after each device is added, after HA updates, and once a month.
+- tests/smoke-test.md checks every device end to end (HA, Claude Code via MCP, Home app, Siri, and the Claude agent after phase 7). Run it after each device is added, after HA updates, and once a month.
