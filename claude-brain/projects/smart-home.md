@@ -27,6 +27,7 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - 15/12/2026: Soundbar controlled only through the TV over HDMI ARC. No separate integration.
 - 15/12/2026: Fixed IPs via router DHCP reservations. Bryan doesn't know how yet; Claude to guide at phase 1, Bryan makes the change.
 - 15/12/2026: HA backup at the end of every phase.
+- 15/12/2026: Reviewed Homebridge, Zigbee2MQTT, ESPHome, Frigate, echo-dot-assist, OpenJarvis, Jarvis, ha-mcp. None added (see RESEARCH.md). ESPHome kept as a later option for local aircon control.
 
 ## Devices
 

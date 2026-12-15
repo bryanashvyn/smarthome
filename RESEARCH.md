@@ -53,3 +53,21 @@ Checked from a cloud session, without access to the Mac or the devices. Repo num
 - Which Tuya data centre a Singapore Smart Life account maps to. Use Tuya's mapping guide during setup.
 - The exact Samsung menu name for network power-on on the 2025 UE100F.
 - Your Govee model numbers against the supported list.
+
+## Other repos considered (15/12/2026)
+
+None of these are added to the plan. Customising Home Assistant means configuration, integrations and YAML, not editing its source code: a modified copy of HA stops getting updates and security fixes (for example the 2026.12.2 hotfix).
+
+| Repo | Why not now |
+|---|---|
+| home-assistant/core | Already the core of the plan. Use it as released, don't fork it. |
+| homebridge/homebridge | Does the same job as HA's built-in HomeKit Bridge. Running both would show every device twice in Apple Home. Only worth it if an HA entity won't expose properly. |
+| Koenkk/zigbee2mqtt | No Zigbee devices in the setup. Needs a Zigbee USB coordinator, which also has to be passed through to the UTM VM. Only if Zigbee devices are bought later. |
+| esphome/esphome | Not needed now. Possible later: an ESP32 IR blaster with HA's native infrared support (2026.4) could control the aircon locally instead of through the Tuya cloud. Needs new hardware and flashing. |
+| blakeblackshear/frigate | Camera recorder (NVR). No cameras in the setup. |
+| Gamer92000/echo-dot-assist | Replaces an Echo Dot's firmware to make it an HA voice satellite. No Echo in the setup, voice goes through the HomePod, and flashing firmware is a stop-and-ask item. |
+| open-jarvis/openjarvis | Research framework for on-device AI agents, not a home-control tool. |
+| "Jarvis" (several, e.g. mattmaas/Jarvis-Assistant-for-HASS) | Alternative voice assistants inside HA. Conflicts with "voice goes through HomeKit Bridge only". |
+| homeassistant-ai/ha-mcp | Full admin over HA. Not used for daily control. Only option: let Claude Code configure HA itself during setup, then remove it. |
+
+Full READMEs not read for Homebridge, Zigbee2MQTT, ESPHome and Frigate. The table is based on what each project is for, not a code review.
