@@ -24,13 +24,13 @@ Copy this table into the log for each run.
 | Switch gang 1 | | | | | | | | |
 | Switch gang 2 | | | | | | | | |
 | Switch gang 3 | | | | | | | | |
-| Lamp (name TBC) | | | | | | "Turn on the lamp" | | |
+| Donut Lamp | | | | | | "Turn on the donut lamp" | | |
 | Floor Lamp | | | | | | "Turn on the floor lamp" | | |
 | TV Light | | | | | | "Turn on the TV light" | | |
 | Aircon | | | | | | "Set the aircon to 25 degrees" | | |
 | TV | | | | | | "Turn on the TV" | | |
 
-After phase 6, add a row for each scene (Movie Mode, Coming Home, Leaving, Bedtime) and test the offline alert: unplug the Lamp plug, wait for the alert on the iPhone, plug it back in.
+After phase 6, add a row for each scene (Movie Mode, Coming Home, Leaving, Bedtime) and test the offline alert: unplug the Donut Lamp plug, wait for the alert on the iPhone, plug it back in.
 
 ## Claude agent (after phase 7)
 

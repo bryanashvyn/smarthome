@@ -29,6 +29,7 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - 15/12/2026: TV goes on a second HomeKit Bridge in accessory mode (HomeKit requires this for TVs).
 - 15/12/2026: Rooms are set in the Home app while pairing. HomeKit Bridge does not pass rooms.
 - 15/12/2026: Lamp plug converted to a light (switch_as_x) so Siri treats it as a light.
+- 15/12/2026: IKEA Varmblixt lamp is named "Donut Lamp" (Bryan's choice). Avoids a Siri clash between "Lamp" and "Floor Lamp".
 - 15/12/2026: MCP: official mcp_server, Device control URL only (/api/mcp/assist), so Claude Code sees only entities exposed to voice assistants. OAuth login (`claude mcp login`), no access token. ha-mcp not used (full admin).
 - 15/12/2026: Claude Code needs HTTPS for MCP, so HA gets an HTTPS address via Tailscale Serve (phase 2) before MCP (phase 3).
 - 15/12/2026: Phase order: 1 Base, 2 Remote access (HTTPS), 3 Claude Code MCP, 4 Devices, 5 Apple Home, 6 Automations and scenes. MCP moved before devices so each device is checked via MCP as it's added.
@@ -53,7 +54,7 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 |---|---|---|---|---|---|
 | Light switch, 3 gangs | Movee (Tuya-based, unverified) | tuya | | | Moving to Smart Life |
 | IR blaster + aircon | Tuya IR hub, Toshiba aircon | tuya-smart-ir-ac (official tuya checked first) | | | Moving to Smart Life |
-| Lamp plug | Tuya Wi-Fi plug + IKEA Varmblixt | tuya + switch_as_x | | | Arriving |
+| Donut Lamp | Tuya Wi-Fi plug + IKEA Varmblixt | tuya + switch_as_x | | | Arriving |
 | Floor Lamp | Govee (model TBC) | govee_light_local (fallback: govee2mqtt, then hacs-govee) | | | |
 | TV Light | Govee TV LED strip (model TBC) | govee_light_local (fallback: govee2mqtt, then hacs-govee) | | | |
 | TV | Samsung Crystal UHD UE100F 55" (2025) | samsungtv (fallback: ha-samsungtv-smart) | | | |
@@ -77,7 +78,6 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - Router model and DHCP reservation steps (phase 1).
 - Scene contents (phase 6).
 - Tuya IoT Core trial expiry date, if EnzoD86 is used (phase 4b). Phase 6 adds a reminder 14 days before.
-- Final name for the IKEA lamp before pairing (phase 5): "Lamp" may clash with "Floor Lamp" on Siri. Suggestion: "Bedside Lamp".
 
 ## Ideas (not approved, ask Bryan first)
 

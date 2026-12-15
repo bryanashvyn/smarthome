@@ -21,7 +21,7 @@ Start-up:
 Devices (all in one room: Bedroom):
 - Movee 3-gang light switch, moved by me from iAppliances to Smart Life.
 - Tuya IR blaster controlling a Toshiba aircon (IR only, not smart).
-- Tuya Wi-Fi plug powering an IKEA Varmblixt lamp (arriving).
+- Tuya Wi-Fi plug powering an IKEA Varmblixt lamp, named "Donut Lamp" (arriving).
 - Govee floor lamp and Govee TV LED strip (no Matter).
 - Samsung Crystal UHD UE100F 55" (2025).
 - Creative Stage Pro soundbar on HDMI ARC (arriving). Controlled only through the TV. No separate integration.
@@ -87,7 +87,7 @@ Approved only after I say yes at that step:
 After each device: expose only its entities to voice assistants (Settings > Voice assistants > Expose), then prove you can read and change its state through MCP. List any MAC/IP I should reserve on the router.
 a. Tuya (official integration). I get my User Code from Smart Life (Me > gear > Account and Security), then scan the QR code.
    - Movee 3-gang switch: it appears as child devices "Channel 1/2/3". Toggle each so I can tell which gang is which, then ask me what to name each one.
-   - Plug: convert to a light with "Change device type" (switch_as_x) so Siri treats "Lamp" as a light.
+   - Plug: convert to a light with "Change device type" (switch_as_x) and name it "Donut Lamp", so Siri treats it as a light.
 b. Aircon as a climate entity: on/off, target temp 16-30 °C, modes cool/dry/fan/auto, fan speeds.
    - First check what the official Tuya integration created for the IR hub (download its diagnostics and read status/function). It is expected to give no usable aircon control.
    - Check whether the IR hub also has a temperature or humidity sensor (many Tuya IR hubs do). If it does, expose it too: it lets automations and the Claude agent know the real room temperature.
@@ -99,11 +99,11 @@ d. Samsung TV via samsungtv (I'll accept the prompt on the TV): power, volume, s
 
 5. Apple Home: devices
 - Before pairing, confirm every entity ID and name is final and logged. Renaming after pairing can break Home app scenes and HA scripts.
-- HomeKit Bridge A (bridge mode): the light switch gangs, Lamp, Floor Lamp, TV Light, Aircon.
+- HomeKit Bridge A (bridge mode): the light switch gangs, Donut Lamp, Floor Lamp, TV Light, Aircon.
 - HomeKit Bridge B (accessory mode, TV only, as HomeKit requires for TVs): TV.
-- Names: switch gangs as I named them in phase 4, the IKEA lamp under the name I confirm in the log ("Lamp" risks a clash with "Floor Lamp"; "Bedside Lamp" is the suggestion), "Floor Lamp" (Govee), "TV Light" (Govee strip), "Aircon", "TV".
+- Names: switch gangs as I named them in phase 4, "Donut Lamp" (IKEA), "Floor Lamp" (Govee), "TV Light" (Govee strip), "Aircon", "TV".
 - Walk me through pairing both bridges in the Home app, assigning room Bedroom (the bridge does not send rooms), and confirming the HomePod mini is the Home hub.
-- Test Siri on the HomePod for name clashes, especially "Lamp" vs "Floor Lamp". Report any clash and suggest a rename.
+- Test Siri on the HomePod for name clashes, especially "Donut Lamp" vs "Floor Lamp". Report any clash and suggest a rename.
 - Done when: the full tests/smoke-test.md passes for every device, including the Home app and Siri columns.
 
 6. Automations and Apple Home scenes

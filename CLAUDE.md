@@ -38,7 +38,7 @@ Bryan is in Singapore: Asia/Singapore time, °C, 24-hour time, DD/MM/YYYY dates,
 
 - Status markers: `[x]` done, `[~]` partly done (say what is missing), `[ ]` open.
 - Mark steps that need Bryan in person with **(you)**, e.g. pressing a button on a device or scanning a QR code.
-- Every measurement and test result gets a date and the number, e.g. "15/12/2026: Siri to Lamp on, about 1.5 s".
+- Every measurement and test result gets a date and the number, e.g. "15/12/2026: Siri to Donut Lamp on, about 1.5 s".
 - Every install step gets an undo note: how to remove it or go back.
 
 ## Health checks (borrowed from OpenJarvis's `jarvis doctor`)
