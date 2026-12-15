@@ -6,6 +6,16 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 
 - 15/12/2026: Plan and prompt drafted (PROMPT.md in github.com/bryanashvyn/smarthome). No phase started. Nothing installed yet.
 - 15/12/2026: Research done from a cloud session (RESEARCH.md). Prompt updated: phases reordered, MCP moved to phase 3, aircon and Govee fallbacks changed.
+- 15/12/2026: Added CLAUDE.md, scripts/doctor.sh, tests/smoke-test.md and ha/packages/bedroom.yaml to the repo. doctor.sh tested only with stand-in commands on Linux, not on the Mac.
+
+## Phases
+
+- [ ] 1 Base: UTM, HAOS VM, autostart, FileVault, DHCP reservations **(you)**, onboarding **(you)**, doctor.sh passes
+- [ ] 2 Remote access: Tailscale on Mac and HA, HTTPS via Serve, iPhone test on mobile data **(you)**
+- [ ] 3 Claude Code MCP: "Claude Code" HA user **(you)**, OAuth login **(you)**, skill installed
+- [ ] 4 Devices: a) Tuya switch and plug, b) aircon, c) Govee, d) Samsung TV; smoke test each
+- [ ] 5 Apple Home: entity IDs frozen, Bridge A and B pairing **(you)**, full smoke test with Siri **(you)**
+- [ ] 6 Automations: scene contents **(you)**, scripts and scenes, offline alert, repo YAML matches HA
 
 ## Decisions so far
 
@@ -27,7 +37,8 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - 15/12/2026: Soundbar controlled only through the TV over HDMI ARC. No separate integration.
 - 15/12/2026: Fixed IPs via router DHCP reservations. Bryan doesn't know how yet; Claude to guide at phase 1, Bryan makes the change.
 - 15/12/2026: HA backup at the end of every phase.
-- 15/12/2026: Reviewed Homebridge, Zigbee2MQTT, ESPHome, Frigate, echo-dot-assist, OpenJarvis, Jarvis, ha-mcp. None added (see RESEARCH.md). ESPHome kept as a later option for local aircon control.
+- 15/12/2026: Reviewed Homebridge, Zigbee2MQTT, ESPHome, Frigate, echo-dot-assist, OpenJarvis, Jarvis, ha-mcp. None installed (see RESEARCH.md). ESPHome kept as a later option for local aircon control.
+- 15/12/2026: Borrowed habits from those repos instead of installing them: CLAUDE.md standing rules; a separate non-admin "Claude Code" HA user for MCP; read tools auto-allowed, write tools ask; backup plus Check configuration before every HA change; all HA YAML kept first in ha/packages/bedroom.yaml with `!secret` for secrets; entity IDs frozen before HomeKit pairing; scripts/doctor.sh health check; tests/smoke-test.md per device; device-offline alert in phase 6; home-assistant-best-practices skill. ESPHome IR (Toshiba supported) is Plan B for the aircon.
 
 ## Devices
 

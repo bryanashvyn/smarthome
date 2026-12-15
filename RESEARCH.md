@@ -54,20 +54,23 @@ Checked from a cloud session, without access to the Mac or the devices. Repo num
 - The exact Samsung menu name for network power-on on the 2025 UE100F.
 - Your Govee model numbers against the supported list.
 
-## Other repos considered (15/12/2026)
+## What we borrowed from other repos (15/12/2026)
 
-None of these are added to the plan. Customising Home Assistant means configuration, integrations and YAML, not editing its source code: a modified copy of HA stops getting updates and security fixes (for example the 2026.12.2 hotfix).
+None of these repos is installed or forked. Home Assistant is customised through configuration, integrations and YAML; a modified copy of HA stops getting updates and security fixes (for example the 2026.12.2 hotfix). Instead, each repo was read for habits worth copying, and those habits were written into this project.
 
-| Repo | Why not now |
-|---|---|
-| home-assistant/core | Already the core of the plan. Use it as released, don't fork it. |
-| homebridge/homebridge | Does the same job as HA's built-in HomeKit Bridge. Running both would show every device twice in Apple Home. Only worth it if an HA entity won't expose properly. |
-| Koenkk/zigbee2mqtt | No Zigbee devices in the setup. Needs a Zigbee USB coordinator, which also has to be passed through to the UTM VM. Only if Zigbee devices are bought later. |
-| esphome/esphome | Not needed now. Possible later: an ESP32 IR blaster with HA's native infrared support (2026.4) could control the aircon locally instead of through the Tuya cloud. Needs new hardware and flashing. |
-| blakeblackshear/frigate | Camera recorder (NVR). No cameras in the setup. |
-| Gamer92000/echo-dot-assist | Replaces an Echo Dot's firmware to make it an HA voice satellite. No Echo in the setup, voice goes through the HomePod, and flashing firmware is a stop-and-ask item. |
-| open-jarvis/openjarvis | Research framework for on-device AI agents, not a home-control tool. |
-| "Jarvis" (several, e.g. mattmaas/Jarvis-Assistant-for-HASS) | Alternative voice assistants inside HA. Conflicts with "voice goes through HomeKit Bridge only". |
-| homeassistant-ai/ha-mcp | Full admin over HA. Not used for daily control. Only option: let Claude Code configure HA itself during setup, then remove it. |
+| Repo | What we took | Where it landed |
+|---|---|---|
+| home-assistant/core | Packages (one YAML file holding scripts, automations and helpers together) and `!secret` for anything sensitive. | ha/packages/bedroom.yaml, .gitignore |
+| homeassistant-ai/ha-mcp (8442 stars) | Give the AI its own account, never yours. Split read tools from write tools. Take a backup and check configuration before every change. Use its companion Agent Skills. The server itself is not used: it needs full admin. | CLAUDE.md "Safety habits"; PROMPT.md phase 3 ("Claude Code" HA user, read tools auto-allowed, write tools ask) |
+| homeassistant-ai/skills (1054 stars, pushed 14/12/2026) | The home-assistant-best-practices skill: native triggers over Jinja templates, entity_id not device_id, a deliberate automation mode, safe renaming, "a git copy is not a backup". Installed as a Claude Code plugin, nothing goes into HA. | PROMPT.md approved list and phases 3 and 6; CLAUDE.md |
+| Koenkk/zigbee2mqtt | Device availability: mark a device offline after a timeout and tell someone. Also config-as-code. No Zigbee hardware needed. | PROMPT.md phase 6 offline alert (any bedroom device unavailable 10 minutes, Companion app notification). Also catches a lapsed Tuya IoT trial. |
+| esphome/esphome | Config-as-code with secrets kept out of the repo. The IR Remote Climate component lists Toshiba, so an ESP32 IR blaster with HA's native infrared platform (2026.4) is the local Plan B for the aircon. Not now: needs new hardware and flashing. | CLAUDE.md "Config as code"; this file |
+| Gamer92000/echo-dot-assist | Its PLAN.md style: `[x]`/`[~]`/`[ ]` markers, a marker for steps that need the hardware in hand, dated measurements, and an undo note for every install step. | CLAUDE.md "Log format"; the project log; tests/smoke-test.md |
+| open-jarvis/openjarvis | `jarvis doctor`, a single command that checks the whole setup. Latency treated as something you measure, not guess. | scripts/doctor.sh; Siri timings in tests/smoke-test.md |
+| homebridge/homebridge | Nothing. It does the same job as HA's HomeKit Bridge; running both would show every device twice. | n/a |
+| blakeblackshear/frigate | Nothing. Camera recorder; no cameras here. | n/a |
+| "Jarvis" assistants (e.g. mattmaas/Jarvis-Assistant-for-HASS) | Nothing. Alternative voice assistants; voice goes through HomeKit Bridge only. | n/a |
 
-Full READMEs not read for Homebridge, Zigbee2MQTT, ESPHome and Frigate. The table is based on what each project is for, not a code review.
+Not checked in full: the Homebridge, Zigbee2MQTT core and Frigate code. The availability and config-as-code ideas come from Zigbee2MQTT's and ESPHome's docs, not their source.
+
+scripts/doctor.sh was tested on Linux with stand-in commands (fake pmset, fdesetup, utmctl, tailscale and a local server returning 401). It has not run on the Mac yet, so the first real run in phase 1 may need small fixes to how it reads command output.

@@ -1,0 +1,5 @@
+# Bedroom package: the reference copy of every script, automation and helper written for HA.
+# Filled in during phases 4 to 6. Paste each part into HA's editor, then record the date in the project log.
+# Secrets never go here. If one is needed, use `!secret name` and keep secrets.yaml on the HA VM only.
+# Write with the home-assistant-best-practices skill: native triggers and conditions, entity_id not device_id,
+# an explicit mode on every automation and script.

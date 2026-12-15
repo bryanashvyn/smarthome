@@ -1,0 +1,4 @@
+scripts/doctor.conf
+secrets.yaml
+ha/secrets.yaml
+.DS_Store
