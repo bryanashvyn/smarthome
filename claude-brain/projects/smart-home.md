@@ -38,6 +38,7 @@ Home Assistant on the Mac mini as the single brain. Control via Siri on the Home
 - 15/12/2026: Aircon: EnzoD86/tuya-smart-ir-ac is the main route (official Tuya expected to give no IR aircon control). localtuya_rcULTRA dropped: it only creates a raw remote entity, no climate. Risk: Tuya IoT Core trial must be renewed; log expiry.
 - 15/12/2026: Govee fallbacks: govee2mqtt first (needs Mosquitto add-on), hacs-govee second. TV fallback: ha-samsungtv-smart.
 - 15/12/2026: Govee models: Floor Lamp Basic H6076 (on govee_light_local's list, full local control) and DreamView T1 H6199 (not on the list; likely needs govee2mqtt with a Govee API key). Model codes from Govee's own pages, to confirm in the Govee app.
+- 15/12/2026: DreamView sync (floor lamp follows the TV) stays in the Govee app. HA starts it through a Govee Tap-to-Run exposed by govee2mqtt (needs Govee login in the add-on, unofficial IoT API). Movie Mode must not set the Govee lights' colour or brightness. Not yet tested: whether a Tap-to-Run can start DreamView.
 - 15/12/2026: LED sign above the bed goes on a second Tuya plug, on/off only; its own dimmer stays at a fixed level.
 - 15/12/2026: Soundbar controlled only through the TV over HDMI ARC. No separate integration.
 - 15/12/2026: Fixed IPs via router DHCP reservations. Bryan doesn't know how yet; Claude to guide at phase 1, Bryan makes the change.

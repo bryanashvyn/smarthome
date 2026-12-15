@@ -98,6 +98,7 @@ b. Aircon as a climate entity: on/off, target temp 16-30 °C, modes cool/dry/fan
 c. Govee. I enable LAN Control for each in the Govee app first (Device settings).
    - Floor Lamp (H6076): on govee_light_local's supported list and Govee's LAN API list, so full control (brightness, colour) locally.
    - TV Light (DreamView T1, H6199): not on govee_light_local's supported list, and probably has no LAN Control switch at all. Check the Govee app first. If there's no LAN switch, ask me before installing govee2mqtt (with Mosquitto) and use its cloud Platform API: I request a Govee API key in the Govee app and type it into the add-on's own config, never into chat. hacs-govee is the second fallback.
+   - DreamView sync (the floor lamp following the TV picture) stays in the Govee app; HA can't do it. To start it from HA: I make a Tap-to-Run in the Govee app that starts the sync. With my approval, govee2mqtt gets my Govee email and password in its own config (never in chat) so it can show Tap-to-Runs as HA scenes. This uses Govee's unofficial IoT connection, which an app update can break. Test that the scene starts the sync and log the result.
 d. Samsung TV via samsungtv (I'll accept the prompt on the TV): power, volume, source. Check which TV setting allows power-on over the network and walk me through it. Turn on Anynet+ (HDMI-CEC) so the soundbar follows the TV. Fallback only after I approve: ha-samsungtv-smart.
 - Done when: each device passes its rows of tests/smoke-test.md (HA and MCP steps; Home app and Siri come in phase 5), and its entity ID is logged.
 
@@ -114,6 +115,7 @@ d. Samsung TV via samsungtv (I'll accept the prompt on the TV): power, volume, s
 - At the start of this phase, ask me what Movie Mode, Coming Home, Leaving and Bedtime should each do (devices, brightness, aircon temperature, fan). Do not guess.
 - Presence: Home Assistant Companion app on my iPhone (person entity). Coming Home fires when I arrive, Leaving when I leave.
 - Bedtime runs daily at 23:30.
+- Movie Mode: if the DreamView Tap-to-Run scene works (phase 4c), Movie Mode triggers it and must not set colour or brightness on the Floor Lamp or TV Light, or the sync stops.
 - Build each as an HA script, exposed on Bridge A as a switch named "<Name> (HA)", e.g. "Movie Mode (HA)". Write the YAML into ha/packages/bedroom.yaml in the repo first, following the home-assistant-best-practices skill, then give me the YAML to paste into HA.
 - Offline alert (idea from Zigbee2MQTT's device availability): an automation that sends a notification to my iPhone through the Companion app when any bedroom device has been unavailable for 10 minutes. This also warns me if the Tuya IoT trial lapses and the aircon drops out.
 - Tuya trial reminder (only if EnzoD86 is used): a date helper holding the IoT Core trial expiry from the log, and an automation that notifies my iPhone 14 days before it. When I renew, I only change the date.
